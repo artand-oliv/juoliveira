@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ju Oliveira · Mídia Kit</title>
+
+<!--
+  ==========================================================
+  COMO EDITAR ESTE ARQUIVO — 4 lugares, nada mais
+  ==========================================================
+  1. PERSONALIZAÇÃO: procure por  data-edit="cliente"
+     Troque o nome da marca. Se não quiser personalizar,
+     apague a linha inteira e a página funciona igual.
+
+  2. PREÇOS: procure por  data-edit="preco"
+     São 3 valores + 2 adicionais.
+
+  3. CONTATO: procure por  data-edit="contato"
+     Telefone, e-mail e @.
+
+  4. VALIDADE: procure por  data-edit="validade"
+
+  NÃO ALTERAR os números da seção "Os números".
+  Eles vêm do painel do Instagram e da base de 92 posts
+  orgânicos de 2025-2026. Mudar para cima quebra a
+  confiança na primeira campanha.
+
+  Para gerar PDF: abrir no navegador, Ctrl+P / Cmd+P,
+  destino "Salvar como PDF", margens padrão.
+  ==========================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --oliva:#6B7A4B;
+  --floresta:#2E4133;
+  --creme:#F3ECDD;
+  --terracota:#C4622D;
+  --cafe:#1C1A16;
+  --papel:#FAF6EC;
+  --linha:rgba(28,26,22,.14);
+  --display:'Fraunces',Georgia,serif;
+  --corpo:'Karla',system-ui,sans-serif;
+  --dado:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--papel);
+  color:var(--cafe);
+  font-family:var(--corpo);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+
+/* ---------- tipografia ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,8vw,4.4rem);font-variation-settings:"SOFT" 40,"WONK" 1}
+h2{font-size:clamp(1.7rem,4.4vw,2.4rem);color:var(--floresta)}
+h3{font-size:1.12rem;font-family:var(--corpo);font-weight:700;letter-spacing:0}
+p{max-width:60ch}
+.eyebrow{
+  font-family:var(--dado);font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--oliva);display:block;margin-bottom:.9rem;
+}
+.lead{font-size:1.18rem;line-height:1.55}
+.mut{color:rgba(28,26,22,.62)}
+.sm{font-size:.86rem;line-height:1.5}
+em.hl{font-style:normal;background:linear-gradient(transparent 62%,rgba(196,98,45,.26) 62%);padding:0 .1em}
+
+/* ---------- capa ---------- */
+header{
+  background:var(--floresta);color:var(--creme);
+  padding:74px 0 62px;
+}
+header h1{color:var(--creme);font-variation-settings:"SOFT" 60,"WONK" 1}
+header .eyebrow{color:var(--oliva);filter:brightness(1.55)}
+.para{
+  display:inline-block;border:1px solid rgba(243,236,221,.34);
+  border-radius:999px;padding:.34rem 1rem;
+  font-family:var(--dado);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:1.9rem;
+}
+header p.lead{color:rgba(243,236,221,.82);margin-top:1.4rem;max-width:52ch}
+.rule{height:3px;background:var(--terracota);width:64px;margin:2.2rem 0 0}
+
+/* ---------- seções ---------- */
+section{padding:62px 0;border-bottom:1px solid var(--linha)}
+section:last-of-type{border-bottom:0}
+.intro{margin:1.1rem 0 2.4rem}
+
+/* ---------- números ---------- */
+.grid{display:grid;gap:1px;background:var(--linha);border:1px solid var(--linha);margin-top:2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.cell{background:var(--papel);padding:1.5rem 1.3rem}
+.num{
+  font-family:var(--dado);font-weight:700;
+  font-size:clamp(1.5rem,4.6vw,2.1rem);
+  color:var(--floresta);line-height:1;letter-spacing:-.03em;
+}
+.cap{font-size:.79rem;color:rgba(28,26,22,.62);margin-top:.55rem;line-height:1.35}
+.cell.dest{background:var(--floresta)}
+.cell.dest .num{color:var(--creme)}
+.cell.dest .cap{color:rgba(243,236,221,.72)}
+
+.nota{
+  border-left:3px solid var(--oliva);
+  padding:.9rem 0 .9rem 1.2rem;margin-top:2rem;
+  font-size:.92rem;color:rgba(28,26,22,.72);
+}
+
+/* ---------- público ---------- */
+.barras{margin-top:1.8rem}
+.barra{margin-bottom:1.15rem}
+.barra-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+.barra-top span:first-child{font-weight:500}
+.barra-top span:last-child{font-family:var(--dado);font-size:.82rem;color:var(--oliva)}
+.trilho{height:7px;background:rgba(107,122,75,.2)}
+.preenche{height:100%;background:var(--oliva)}
+
+/* ---------- receita / pacotes ---------- */
+.pacote{
+  border:1px solid var(--linha);background:#fff;
+  padding:1.7rem;margin-bottom:1.1rem;
+}
+.pacote.dest{border:2px solid var(--terracota)}
+.pacote-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1.2rem;flex-wrap:wrap}
+.pacote h3{color:var(--floresta);font-size:1.2rem}
+.tag{
+  font-family:var(--dado);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;
+  background:var(--terracota);color:#fff;padding:.2rem .55rem;margin-left:.55rem;
+  vertical-align:middle;display:inline-block;
+}
+.preco{font-family:var(--dado);font-weight:700;font-size:1.35rem;color:var(--terracota);white-space:nowrap}
+.preco small{display:block;font-size:.62rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:rgba(28,26,22,.5);text-align:right;margin-top:.2rem}
+.itens{list-style:none;margin-top:1.1rem}
+.itens li{padding:.42rem 0 .42rem 1.5rem;position:relative;font-size:.94rem;border-top:1px solid rgba(28,26,22,.07)}
+.itens li:first-child{border-top:0}
+.itens li::before{content:"";position:absolute;left:.35rem;top:.95rem;width:5px;height:5px;background:var(--oliva);border-radius:50%}
+
+.addon{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--linha);font-size:.93rem}
+.addon:last-child{border-bottom:1px solid var(--linha)}
+.addon b{font-family:var(--dado);color:var(--terracota);white-space:nowrap}
+
+/* ---------- honestidade ---------- */
+.franco{background:var(--floresta);color:var(--creme)}
+.franco h2{color:var(--creme)}
+.franco .eyebrow{color:var(--oliva);filter:brightness(1.55)}
+.franco p{color:rgba(243,236,221,.84)}
+.franco .item{padding:1.15rem 0;border-top:1px solid rgba(243,236,221,.16)}
+.franco .item:first-of-type{margin-top:1.6rem}
+.franco .item b{display:block;font-family:var(--display);font-size:1.08rem;font-weight:600;margin-bottom:.3rem;color:var(--creme)}
+.franco .item span{font-size:.94rem;color:rgba(243,236,221,.74)}
+
+/* ---------- trabalhos ---------- */
+.marcas{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
+.marca{
+  border:1px solid var(--linha);padding:.5rem .95rem;
+  font-size:.88rem;font-weight:500;background:#fff;
+}
+.peca{
+  display:flex;justify-content:space-between;align-items:center;gap:1.2rem;
+  padding:1rem 0;border-top:1px solid var(--linha);
+  text-decoration:none;color:inherit;
+}
+.peca:last-of-type{border-bottom:1px solid var(--linha)}
+.peca-info b{display:block;font-weight:700;font-size:.98rem}
+.peca-info span{font-size:.83rem;color:rgba(28,26,22,.6)}
+.peca-num{font-family:var(--dado);font-weight:700;color:var(--oliva);white-space:nowrap;font-size:.95rem}
+.peca:hover .peca-info b{color:var(--terracota)}
+
+/* ---------- contato ---------- */
+.fim{background:var(--creme);padding:62px 0;text-align:left}
+.contato{margin-top:1.6rem}
+.contato a{
+  display:block;font-family:var(--dado);font-size:1.02rem;
+  color:var(--floresta);text-decoration:none;padding:.5rem 0;
+  border-bottom:1px solid var(--linha);max-width:400px;
+}
+.contato a:hover{color:var(--terracota)}
+footer{padding:1.8rem 0 3rem;font-size:.76rem;color:rgba(28,26,22,.5)}
+
+/* ---------- responsivo ---------- */
+@media(max-width:620px){
+  body{font-size:16px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .g3 .cell:last-child{grid-column:1/-1}
+  section{padding:48px 0}
+  header{padding:56px 0 46px}
+}
+
+/* ---------- impressão em PDF ---------- */
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  header,.franco{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cell,.pacote,.grid{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:26px 0;break-inside:avoid}
+  .pacote{break-inside:avoid}
+  a{text-decoration:none;color:inherit}
+  .peca-info b::after{content:" — " attr(href);font-weight:400;font-size:.7em;color:#666}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <!-- data-edit="cliente" — troque o nome ou apague a linha -->
+    <span class="para" data-edit="cliente">Proposta para Churrascaria [NOME]</span>
+    <span class="eyebrow">Mídia kit · @cozjulianaoliveira</span>
+    <h1>Ju Oliveira</h1>
+    <p class="lead">Cozinho para 128 mil pessoas, quase todas mulheres entre 35 e 64 anos, com peso grande em Governador Valadares e no Vale do Rio Doce. São elas que decidem onde a família almoça no domingo.</p>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Os números</span>
+    <h2>O que um post meu entrega</h2>
+    <p class="intro mut">Os valores abaixo são <em class="hl">medianas</em>, não médias. Mediana é o resultado do post do meio — o que costuma acontecer. Média sobe com um vídeo que viralizou e prometeria a você um número que não se repete.</p>
+
+    <div class="grid g3">
+      <div class="cell dest">
+        <div class="num">6.633</div>
+        <div class="cap">Visualizações por Reel. Mediana de 92 posts próprios em 2025 e 2026</div>
+      </div>
+      <div class="cell">
+        <div class="num">138</div>
+        <div class="cap">Curtidas por post</div>
+      </div>
+      <div class="cell">
+        <div class="num">20</div>
+        <div class="cap">Comentários por post</div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:1.5rem">
+      <div class="cell">
+        <div class="num">158 mil</div>
+        <div class="cap">Pessoas alcançadas nos últimos 30 dias</div>
+      </div>
+      <div class="cell">
+        <div class="num">1.900</div>
+        <div class="cap">Compartilhamentos em 30 dias</div>
+      </div>
+      <div class="cell">
+        <div class="num">1.600</div>
+        <div class="cap">Salvamentos em 30 dias</div>
+      </div>
+    </div>
+
+    <div class="nota">
+      <b>Por que compartilhamento e salvamento importam mais aqui:</b> quem salva um vídeo de restaurante é quem pretende ir. Quem compartilha está combinando com alguém. São os dois números que mais se parecem com uma mesa ocupada.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Conteúdo de carne</span>
+    <h2>O que acontece quando o assunto é churrasco</h2>
+    <p class="intro mut">Recorte só dos meus vídeos de carne, sem contar publicidade — 22 posts em 2025 e 2026.</p>
+    <div class="grid g3">
+      <div class="cell">
+        <div class="num">6.620</div>
+        <div class="cap">Visualizações medianas</div>
+      </div>
+      <div class="cell dest">
+        <div class="num">174</div>
+        <div class="cap">Curtidas medianas — 26% acima da minha média geral</div>
+      </div>
+      <div class="cell">
+        <div class="num">20</div>
+        <div class="cap">Comentários medianos</div>
+      </div>
+    </div>
+    <p class="sm mut" style="margin-top:1.5rem">Carne é a categoria que mais gera reação no meu perfil depois de doces. Meu vídeo de coraçãozinho na frigideira, publicado em julho, passou de 70 mil visualizações e 1.985 curtidas.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Quem assiste</span>
+    <h2>O público</h2>
+    <div class="barras">
+      <div class="barra">
+        <div class="barra-top"><span>Mulheres</span><span>89%</span></div>
+        <div class="trilho"><div class="preenche" style="width:89%"></div></div>
+      </div>
+      <div class="barra">
+        <div class="barra-top"><span>Entre 35 e 64 anos</span><span>maioria</span></div>
+        <div class="trilho"><div class="preenche" style="width:72%"></div></div>
+      </div>
+      <div class="barra">
+        <div class="barra-top"><span>Minas Gerais, com concentração em Valadares</span><span>maior grupo</span></div>
+        <div class="trilho"><div class="preenche" style="width:58%"></div></div>
+      </div>
+    </div>
+    <p class="sm mut" style="margin-top:1.6rem">Mulher de 35 a 64 anos que cozinha para a família é quem escolhe o restaurante do aniversário, do almoço de domingo e da confraternização. Meu perfil é pequeno para uma marca nacional e é do tamanho certo para um restaurante daqui.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Os pacotes</span>
+    <h2>Formatos e valores</h2>
+    <p class="intro mut">Todos incluem roteiro, gravação, edição e uma rodada de ajuste. Sinalizo publicidade em todos, como manda o CONAR — e isso ajuda a venda, não atrapalha.</p>
+
+    <div class="pacote">
+      <div class="pacote-top">
+        <h3>Reel único</h3>
+        <div class="preco" data-edit="preco">R$ 700<small>por publicação</small></div>
+      </div>
+      <ul class="itens">
+        <li>1 Reel no meu perfil, de 30 a 90 segundos</li>
+        <li>3 stories no dia da publicação, com link e localização</li>
+        <li>Legenda escrita e aprovada com vocês antes de subir</li>
+        <li>Relatório com os números reais 7 dias depois</li>
+      </ul>
+    </div>
+
+    <div class="pacote dest">
+      <div class="pacote-top">
+        <h3>Visita completa <span class="tag">mais pedido</span></h3>
+        <div class="preco" data-edit="preco">R$ 1.100<small>por visita</small></div>
+      </div>
+      <ul class="itens">
+        <li>1 Reel de experiência gravado no restaurante</li>
+        <li>6 stories: chegada, prato, bastidor da cozinha, avaliação</li>
+        <li>Destaque fixo no meu perfil — fica lá permanentemente</li>
+        <li>5 fotos dos pratos, suas para usar onde quiserem</li>
+        <li>Relatório com os números reais 7 dias depois</li>
+      </ul>
+    </div>
+
+    <div class="pacote">
+      <div class="pacote-top">
+        <h3>Mensal</h3>
+        <div class="preco" data-edit="preco">R$ 1.800<small>por mês</small></div>
+      </div>
+      <ul class="itens">
+        <li>2 Reels por mês</li>
+        <li>Stories quinzenais</li>
+        <li>1 visita presencial ao restaurante</li>
+        <li>Destaque fixo atualizado</li>
+        <li>Prioridade de agenda em datas comemorativas</li>
+      </ul>
+    </div>
+
+    <h3 style="margin:2.4rem 0 .3rem">Adicionais</h3>
+    <div class="addon" data-edit="preco"><span>Arquivo do vídeo para vocês usarem nos canais de vocês</span><b>+ R$ 300</b></div>
+    <div class="addon" data-edit="preco"><span>Direito de usar o vídeo em anúncio pago, por 3 meses</span><b>+ 50%</b></div>
+
+    <p class="sm mut" style="margin-top:1.6rem"><b>Condições:</b> 50% na aprovação, 50% na entrega. Publico em até 7 dias após a gravação. Uma rodada de ajuste inclusa. Não faço permuta.</p>
+    <p class="sm mut" style="margin-top:.6rem" data-edit="validade">Valores válidos até 30 de setembro de 2026.</p>
+  </div>
+</section>
+
+<section class="franco">
+  <div class="wrap">
+    <span class="eyebrow">Antes de fechar</span>
+    <h2>O que eu não prometo</h2>
+    <p>Prefiro dizer isso agora do que depois da campanha.</p>
+
+    <div class="item">
+      <b>Não prometo número de visualizações.</b>
+      <span>Ninguém controla o alcance do Instagram. O que eu garanto é o conteúdo entregue no prazo e no formato combinado. Os números que estão aqui são o meu histórico, não uma meta contratada.</span>
+    </div>
+    <div class="item">
+      <b>Não prometo número de clientes na porta.</b>
+      <span>Um vídeo faz gente conhecer e querer ir. O que acontece depois disso é atendimento, preço e comida — e essa parte é de vocês.</span>
+    </div>
+    <div class="item">
+      <b>Não escondo que é publicidade.</b>
+      <span>Falo no primeiro segundo do vídeo e escrevo na legenda. Meu público sabe distinguir, e é justamente por eu avisar que quando eu indico eles acreditam.</span>
+    </div>
+    <div class="item">
+      <b>Não indico o que eu não provei.</b>
+      <span>Eu vou, eu como, e falo o que achei. Se não gostar de alguma coisa, eu falo com vocês antes de publicar e a gente resolve — nunca com o público.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Trabalhos</span>
+    <h2>Com quem eu já trabalhei</h2>
+    <div class="marcas">
+      <span class="marca">Supermercados Coelho Diniz</span>
+      <span class="marca">Sicredi</span>
+      <span class="marca">Águas de Valadares</span>
+      <span class="marca">Frigoleste</span>
+      <span class="marca">Abrasel Governador Valadares</span>
+    </div>
+
+    <h3 style="margin:2.4rem 0 .3rem">Para ver como eu gravo</h3>
+    <a class="peca" href="https://www.instagram.com/p/DaeFCnnt-zX/" target="_blank" rel="noopener">
+      <span class="peca-info"><b>Coraçãozinho na frigideira</b><span>Reel de 42 segundos, julho de 2026</span></span>
+      <span class="peca-num">70.419 views</span>
+    </a>
+    <a class="peca" href="https://www.instagram.com/p/DZP_ptPAScU/" target="_blank" rel="noopener">
+      <span class="peca-info"><b>Bife e almoço de casa</b><span>Reel de 56 segundos, junho de 2026</span></span>
+      <span class="peca-num">22.411 views</span>
+    </a>
+    <a class="peca" href="https://www.instagram.com/p/DZqdVTnPYgI/" target="_blank" rel="noopener">
+      <span class="peca-info"><b>Feijão tropeiro</b><span>Reel de 58 segundos, junho de 2026</span></span>
+      <span class="peca-num">13.669 views</span>
+    </a>
+  </div>
+</section>
+
+<div class="fim">
+  <div class="wrap">
+    <span class="eyebrow">Vamos conversar</span>
+    <h2>Me chama que eu respondo hoje</h2>
+    <div class="contato" data-edit="contato">
+      <a href="https://wa.me/5533000000000">WhatsApp · (33) 00000-0000</a>
+      <a href="mailto:contato@cozjulianaoliveira.com.br">contato@cozjulianaoliveira.com.br</a>
+      <a href="https://instagram.com/cozjulianaoliveira" target="_blank" rel="noopener">@cozjulianaoliveira</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Dados de alcance e engajamento extraídos do painel do Instagram em 26 de julho de 2026 e da base de 92 publicações próprias de 2025 e 2026. Medianas, não médias.
+  </div>
+</footer>
+
+</body>
+</html>
